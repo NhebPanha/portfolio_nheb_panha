@@ -8,7 +8,7 @@
     <nav class="container-page flex h-16 items-center justify-between" aria-label="Main">
       <!-- Logo -->
       <a :href="`${base}#hero`" class="flex shrink-0 items-center gap-2.5" @click="(e) => scrollToSection(e, '#hero')">
-        <img src="/logo_test.png" alt="" class="h-8 w-8 rounded-lg bg-zinc-900 object-contain p-1 ring-1 ring-line" />
+        <SeasonalLogo surface="dark" decorative class="h-8 w-8 rounded-lg bg-zinc-900 p-1 ring-1 ring-line" />
         <span class="whitespace-nowrap text-[15px] font-semibold tracking-tight text-on-surface">{{ siteContent.profile.name }}</span>
       </a>
 

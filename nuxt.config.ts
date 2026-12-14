@@ -42,6 +42,9 @@ export default defineNuxtConfig({
       // Defaults: shared/registry.ts (DEFAULT_SKILLS_REPO, DEFAULT_SKILLS_BRANCH).
       skillsRepo: '',
       skillsBranch: '',
+      // Seasonal logo decorations (components/SeasonalLogo.vue, shared/seasonal.ts):
+      // "auto" decorates during the season's dates (Christmas: 1 Dec - 6 Jan), "christmas" forces it, "off" disables.
+      seasonalLogo: 'auto',
     }
   },
   app: {

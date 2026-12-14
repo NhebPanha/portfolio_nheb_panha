@@ -22,6 +22,8 @@ const enc = new TextEncoder()
 const FLUTTER_VERSION = readFileSync(join(SKILLS_REPO, 'skills', 'flutter-development', 'SKILL.md'), 'utf8').match(/version: "(\d+)\.(\d+)\.(\d+)"/)!
 const FLUTTER = FLUTTER_VERSION.slice(1, 4).join('.')
 const FLUTTER_NEXT = `${FLUTTER_VERSION[1]}.${Number(FLUTTER_VERSION[2]) + 1}.0`
+/** How many skills the catalog lists, read from the index (adding a skill doesn't break the tests). */
+const SKILL_COUNT: number = JSON.parse(readFileSync(join(SKILLS_REPO, 'registry', 'skills.json'), 'utf8')).skills.length
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
 /* --------------------------------- Fake GitHub --------------------------------- */
@@ -363,7 +365,7 @@ describe('panha-skills (end to end, GitHub mocked)', () => {
     expect(await run('info', 'nuxt-development')).toBe(0)
     expect(output).toMatch(/npx panha-skills add nuxt-development/)
     expect(await run('list')).toBe(0)
-    expect(output).toMatch(/5 skills/)
+    expect(output).toMatch(new RegExp(`\\b${SKILL_COUNT} skills\\b`))
     expect(await run('info', 'nope-nope')).toBe(1)
   })
 

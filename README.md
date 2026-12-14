@@ -120,6 +120,7 @@ npm run dev            # http://localhost:3000
 | `NUXT_PUBLIC_SITE_URL` | Canonical English origin, e.g. `https://nhebpanha.cyou` (optional in development) |
 | `NUXT_PUBLIC_SKILLS_REPO` | GitHub repository with the installable skills (default `panhanheb/myskill`, `off` to disable) |
 | `NUXT_PUBLIC_SKILLS_BRANCH` | Its branch (default `main`) |
+| `NUXT_PUBLIC_SEASONAL_LOGO` | Seasonal logo decorations: `auto` (default, Christmas from 1 Dec to 6 Jan), `christmas` (always), `off` |
 | `NUXT_GITHUB_TOKEN` | Optional fine-grained token for that repository: read avoids GitHub's anonymous limit, write lets Admin publish skills (server only) |
 | `NUXT_GITHUB_WEBHOOK_SECRET` | Secret of the skills repository's push webhook (server only) |
 

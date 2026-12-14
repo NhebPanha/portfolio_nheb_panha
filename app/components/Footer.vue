@@ -11,7 +11,7 @@
       <!-- Brand -->
       <div>
         <a href="#hero" class="flex items-center gap-3">
-          <img src="/logo_test.png" alt="" class="h-12 w-12 rounded-xl bg-zinc-900 object-contain p-1.5 ring-1 ring-line" />
+          <SeasonalLogo surface="dark" decorative class="h-12 w-12 rounded-xl bg-zinc-900 p-1.5 ring-1 ring-line" />
           <span>
             <span class="block text-2xl font-bold tracking-tight text-on-surface">{{ firstName }} <span class="text-primary">{{ lastName }}</span></span>
             <span class="block text-sm text-on-surface-variant">{{ c.profile.role }}</span>

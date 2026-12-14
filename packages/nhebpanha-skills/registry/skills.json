@@ -2,7 +2,7 @@
   "$schema": "./schema.json",
   "schemaVersion": 1,
   "repository": "panhanheb/nhebpanha-skills",
-  "generatedAt": "2026-12-11T04:18:48.185Z",
+  "generatedAt": "2026-12-14T02:56:44.628Z",
   "skills": [
     {
       "name": "cpp-ai-development",
@@ -53,7 +53,7 @@
       ],
       "license": "MIT",
       "featured": true,
-      "updatedAt": "2026-12-11T10:35:06+07:00",
+      "updatedAt": "2026-12-11T11:32:44+07:00",
       "files": [
         {
           "path": "CHANGELOG.md",
@@ -131,6 +131,68 @@
           "path": "SKILL.md",
           "size": 5281,
           "sha256": "22a2216e3b0998ef3181ca7576b0713efe5b9cb9709639a0679a065d9ad3b067"
+        }
+      ]
+    },
+    {
+      "name": "logo-design",
+      "path": "skills/logo-design",
+      "title": "Logo design",
+      "description": "Design, generate, vectorize and animate logos as clean hand-written SVG. Covers new marks and monograms, faithful raster-to-vector traces of an existing PNG logo with a measured fidelity check, light/dark and monochrome variants, favicons and app icons, and animated or seasonal versions (Christmas hat, snow, sparkles) built as accessible, dependency-free components. Use whenever someone asks to create, generate, redraw, vectorize, trace, recolor, animate or decorate a logo, brand mark, monogram, wordmark or favicon, or to add a holiday or seasonal touch to a site logo, even if they never say \"SVG\".",
+      "version": "1.0.0",
+      "author": "Nheb Panha",
+      "category": "Design",
+      "tags": [
+        "logo",
+        "svg",
+        "branding",
+        "animation",
+        "vectorize",
+        "favicon",
+        "accessibility"
+      ],
+      "license": "MIT",
+      "updatedAt": null,
+      "files": [
+        {
+          "path": "CHANGELOG.md",
+          "size": 525,
+          "sha256": "c7901b584a6564bb9868f2d0af405689ff901e47fffed3d85bda2467ea60c624"
+        },
+        {
+          "path": "SKILL.md",
+          "size": 11523,
+          "sha256": "c123b2ebc7d0d1af4639b6521ff19502477a7d5e4f875138bf0bdf5d9d7ab936"
+        },
+        {
+          "path": "assets/SeasonalLogo.vue",
+          "size": 19199,
+          "sha256": "91ad2f68432a3529d76ec963a979d8ff5a96b652d1bca689164372840ac1bec0"
+        },
+        {
+          "path": "references/animation.md",
+          "size": 12493,
+          "sha256": "3f0f8f0a9e2f0a6792430fa014c2afef0a27c3ca3179ca9932a1461e3fc5ca9f"
+        },
+        {
+          "path": "references/construction.md",
+          "size": 4467,
+          "sha256": "3f9dbf3b7e68321bbe52fd2ef350349185e1476b8e61a57bf475f04015a180f0"
+        },
+        {
+          "path": "references/vectorize.md",
+          "size": 4985,
+          "sha256": "a63e8ec23a88a5ee81da451793bfb0ca2b658d6fb7ece94e85693e85778ee5b9"
+        },
+        {
+          "path": "scripts/render-check.mjs",
+          "size": 7945,
+          "sha256": "c90f53f15458f0ab5d6b374d557930324fba11633080e2b7021733daba7be610"
+        },
+        {
+          "path": "scripts/trace-logo.mjs",
+          "size": 19508,
+          "sha256": "c45d1d75c70ea8764a8aa1c17f7ce7761c4c1995c636a52c90ccf512d09b87f7"
         }
       ]
     },

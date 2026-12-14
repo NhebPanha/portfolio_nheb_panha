@@ -37,6 +37,7 @@ Or copy a folder from `skills/` into your agent's skills folder yourself.
 | [cpp-ai-development](skills/cpp-ai-development/SKILL.md) | 1.0.0 | AI & Machine Learning | Fast, memory-safe C++20 for AI inference and data pipelines: CMake, ONNX Runtime, profiling |
 | [image-processing](skills/image-processing/SKILL.md) | 1.0.0 | Media | Safe, reproducible image work: resizing, WebP/AVIF, metadata stripping, batch pipelines |
 | [portfolio-development](skills/portfolio-development/SKILL.md) | 1.0.0 | Web Development | Developer portfolio sites that get read: positioning, case studies, performance, SEO |
+| [logo-design](skills/logo-design/SKILL.md) | 1.0.0 | Design | Logos as clean SVG: new marks, verified traces of PNG logos, favicons, animated and seasonal variants |
 
 `registry/skills.json` lists every skill with its version, files and SHA-256 hashes. CI rebuilds it on every push to `main`; the website and the CLI read it.
 
