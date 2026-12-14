@@ -80,7 +80,7 @@ export const DEFAULT_CONTENT: SiteContent = {
     email: 'nhebpanha78@gmail.com',
     telegram: 'panhanheb',
     github_url: 'https://github.com/panhanheb',
-    linkedin_url: 'https://linkedin.com/in/nhebpanha',
+    linkedin_url: 'https://kh.linkedin.com/in/nheb-panha-8a7283326',
     portrait_url: '/image/panha_portrait.jpg'
   },
   hero: {

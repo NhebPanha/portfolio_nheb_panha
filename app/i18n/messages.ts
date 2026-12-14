@@ -34,6 +34,7 @@ const en = {
     viewWork: 'View my work',
     getInTouch: 'Get in touch',
     github: 'GitHub profile',
+    linkedin: 'LinkedIn profile',
     portrait: 'Portrait of {name}'
   },
   about: { eyebrow: 'About' },
@@ -191,6 +192,7 @@ const km: Messages = {
     viewWork: 'មើលស្នាដៃរបស់ខ្ញុំ',
     getInTouch: 'ទាក់ទងមកខ្ញុំ',
     github: 'គណនី GitHub',
+    linkedin: 'គណនី LinkedIn',
     portrait: 'រូបថតរបស់ {name}'
   },
   about: { eyebrow: 'អំពីខ្ញុំ' },

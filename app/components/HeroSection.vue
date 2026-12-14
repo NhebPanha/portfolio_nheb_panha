@@ -42,6 +42,10 @@
              class="btn-secondary !px-3" :aria-label="t('hero.github')">
             <Icon name="mdi:github" class="text-xl" />
           </a>
+          <a v-if="c.profile.linkedin_url" :href="c.profile.linkedin_url" target="_blank" rel="noopener noreferrer"
+             class="btn-secondary !px-3" :aria-label="t('hero.linkedin')">
+            <Icon name="mdi:linkedin" class="text-xl" />
+          </a>
         </div>
 
         <dl class="hero-in mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-line pt-6" style="--d: 300ms">
