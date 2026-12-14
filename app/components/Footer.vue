@@ -10,7 +10,7 @@
     <div class="container-page grid gap-12 pb-14 pt-16 sm:grid-cols-2 md:pt-20 lg:grid-cols-[1.4fr_1fr_1.1fr_1.2fr] lg:gap-10">
       <!-- Brand -->
       <div>
-        <a href="#hero" class="flex items-center gap-3">
+        <a :href="homeHref" class="flex items-center gap-3">
           <SeasonalLogo surface="dark" decorative class="h-12 w-12 rounded-xl bg-zinc-900 p-1.5 ring-1 ring-line" />
           <span>
             <span class="block text-2xl font-bold tracking-tight text-on-surface">{{ firstName }} <span class="text-primary">{{ lastName }}</span></span>
@@ -107,7 +107,10 @@ import { useAgentSkills } from '~/composables/useAgentSkills'
 const year = new Date().getFullYear()
 const { content: c } = useSiteContent()
 const { t } = useI18n()
+const route = useRoute()
 const agentSkillsHref = useAgentSkills().skillsUrl('/')
+const homeSection = (hash: string) => route.path === '/' ? hash : `/${hash}`
+const homeHref = computed(() => homeSection('#hero'))
 
 // "Nheb Panha" -> "Nheb" + highlighted "Panha"
 const firstName = computed(() => c.value.profile.name.split(' ').slice(0, -1).join(' ') || c.value.profile.name)
@@ -126,11 +129,11 @@ const socialLinks = computed(() => {
 })
 
 const quickLinks = computed(() => [
-  { name: t('footer.home'), href: '#hero' },
-  { name: t('footer.aboutMe'), href: '#about' },
-  { name: t('footer.projects'), href: '#portfolio' },
-  { name: t('footer.blog'), href: '#blog' },
-  { name: t('footer.contact'), href: '#contact' },
+  { name: t('footer.home'), href: homeSection('#hero') },
+  { name: t('footer.aboutMe'), href: '/about' },
+  { name: t('footer.projects'), href: homeSection('#portfolio') },
+  { name: t('footer.blog'), href: homeSection('#blog') },
+  { name: t('footer.contact'), href: homeSection('#contact') },
   { name: t('footer.agentSkills'), href: agentSkillsHref }
 ])
 

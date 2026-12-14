@@ -7,7 +7,7 @@
   >
     <nav class="container-page flex h-16 items-center justify-between" aria-label="Main">
       <!-- Logo -->
-      <a :href="`${base}#hero`" class="flex shrink-0 items-center gap-2.5" @click="(e) => scrollToSection(e, '#hero')">
+      <a :href="homeUrl" class="flex shrink-0 items-center gap-2.5" @click="(e) => scrollToSection(e, '#hero')">
         <SeasonalLogo surface="dark" decorative class="h-8 w-8 rounded-lg bg-zinc-900 p-1 ring-1 ring-line" />
         <span class="whitespace-nowrap text-[15px] font-semibold tracking-tight text-on-surface">{{ siteContent.profile.name }}</span>
       </a>
@@ -155,7 +155,7 @@
           <span class="material-symbols-outlined text-[20px]">{{ isDark ? 'light_mode' : 'dark_mode' }}</span>
         </button>
 
-        <a :href="`${base}#contact`" class="btn-primary hidden whitespace-nowrap !px-4 !py-2 sm:inline-flex" @click="(e) => scrollToSection(e, '#contact')">
+        <a :href="contactUrl" class="btn-primary hidden whitespace-nowrap !px-4 !py-2 sm:inline-flex" @click="(e) => scrollToSection(e, '#contact')">
           {{ t('nav.contactMe') }}
         </a>
 
@@ -208,7 +208,7 @@
             </ul>
           </li>
           <li class="pt-2">
-            <a :href="`${base}#contact`" class="btn-primary w-full" @click="(e) => scrollToSection(e, '#contact')">{{ t('nav.contactMe') }}</a>
+            <a :href="contactUrl" class="btn-primary w-full" @click="(e) => scrollToSection(e, '#contact')">{{ t('nav.contactMe') }}</a>
           </li>
         </ul>
       </div>
@@ -217,7 +217,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
+import { ref, computed, watch, nextTick, onMounted, onUnmounted } from 'vue'
 import { useSiteContent } from '~/composables/useSiteContent'
 import { useI18n } from '~/composables/useI18n'
 import { useAgentSkills } from '~/composables/useAgentSkills'
@@ -237,6 +237,9 @@ const docsHref = docs.docsUrl('/')
 /** "" on the portfolio (links are #sections); the portfolio's home URL on the docs site. */
 const base = onDocs.value ? docs.portfolioUrl() : ''
 const { t, locale, localeUrl, switchLocale } = useI18n()
+const route = useRoute()
+const homeUrl = computed(() => onDocs.value ? `${base}#hero` : route.path === '/' ? '#hero' : '/#hero')
+const contactUrl = computed(() => onDocs.value ? `${base}#contact` : route.path === '/' ? '#contact' : '/#contact')
 
 // The language switch links to the other domain (example.com <-> km.example.com).
 const otherLocale = computed(() => (locale.value === 'en' ? 'km' : 'en'))
@@ -246,7 +249,7 @@ watch(otherLocale, refreshLocaleUrl)
 
 interface NavLink {
   name: string
-  /** The portfolio section: "#about". */
+  /** A portfolio section ("#about") or standalone page ("/about"). */
   href: string
   /** Where the link goes from this site. */
   url: string
@@ -255,10 +258,21 @@ interface NavLink {
   hint?: string
 }
 
-const section = (name: string, href: string, icon?: string, hint?: string): NavLink => ({ name, href, url: `${base}${href}`, icon, hint })
+const section = (name: string, href: string, icon?: string, hint?: string): NavLink => ({
+  name,
+  href,
+  url: onDocs.value ? `${base}${href}` : route.path === '/' ? href : `/${href}`,
+  icon,
+  hint
+})
+const page = (name: string, path: string): NavLink => ({
+  name,
+  href: path,
+  url: onDocs.value ? `${base}${path.replace(/^\//, '')}` : path
+})
 // The bar: the lead links, the "Work" menu, then the tail links (the mobile menu lists them all).
 const leadLinks = computed<NavLink[]>(() => [
-  section(t('nav.about'), '#about'),
+  page(t('nav.about'), '/about'),
   section(t('nav.experience'), '#timeline'),
   section(t('nav.education'), '#education')
 ])
@@ -283,7 +297,9 @@ const scrolled = ref(false)
 const activeHref = ref('')
 const isDark = ref(false)
 
-const isCurrent = (link: NavLink) => !onDocs.value && activeHref.value === link.href
+const isCurrent = (link: NavLink) => !onDocs.value && (link.href.startsWith('/')
+  ? route.path === link.href
+  : route.path === '/' && activeHref.value === link.href)
 /** The section on screen is one of the "Work" menu's. */
 const workCurrent = computed(() => workLinks.value.some(isCurrent))
 
@@ -336,7 +352,7 @@ const onResourceClick = (e: Event, r: ResourceLink) => {
 /** Scroll to a section of this page. Links elsewhere (the docs site, or back to the portfolio) navigate normally. */
 const scrollToSection = (e: Event, href: string) => {
   isMenuOpen.value = false
-  const target = onDocs.value || !href.startsWith('#') ? null : document.querySelector(href)
+  const target = onDocs.value || route.path !== '/' || !href.startsWith('#') ? null : document.querySelector(href)
   if (!target) return
   e.preventDefault()
   const y = target.getBoundingClientRect().top + window.scrollY - 72
@@ -350,8 +366,9 @@ let sectionTops: { href: string; top: number }[] = []
 let docHeight = 0
 const measure = () => {
   // The docs site has no portfolio sections to track.
-  sectionTops = (onDocs.value ? [] : navLinks.value)
+  sectionTops = (onDocs.value || route.path !== '/' ? [] : navLinks.value)
     .map(link => {
+      if (!link.href.startsWith('#')) return null
       const el = document.querySelector<HTMLElement>(link.href)
       return el ? { href: link.href, top: el.getBoundingClientRect().top + window.scrollY } : null
     })
@@ -371,6 +388,12 @@ const update = () => {
   }
   if (activeHref.value !== current) activeHref.value = current
 }
+
+watch(() => route.path, async () => {
+  await nextTick()
+  measure()
+  update()
+})
 
 // At most one update per animation frame.
 let ticking = false
