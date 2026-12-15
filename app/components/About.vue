@@ -8,6 +8,15 @@
           <p v-for="(para, i) in c.about.paragraphs" :key="i">{{ para }}</p>
         </div>
 
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#portfolio" class="btn-primary" @click="(e) => scrollTo('#portfolio', e)">
+            {{ t('hero.viewWork') }}
+          </a>
+          <a href="#contact" class="btn-secondary" @click="(e) => scrollTo('#contact', e)">
+            {{ t('hero.getInTouch') }}
+          </a>
+        </div>
+
         <div class="mt-8 flex flex-wrap gap-2">
           <span v-for="tech in c.about.core_stack" :key="tech.name" class="chip">
             <Icon :name="tech.icon" class="text-sm" />
@@ -48,4 +57,11 @@ const { sectionRef, isVisible } = useScrollAnimate(0.1)
 
 const { content: c } = useSiteContent()
 const { t } = useI18n()
+
+const scrollTo = (href: string, e: Event) => {
+  e.preventDefault()
+  const target = document.querySelector(href)
+  if (!target) return
+  window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 72, behavior: 'smooth' })
+}
 </script>
