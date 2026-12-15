@@ -8,12 +8,12 @@
           <p v-for="(para, i) in c.about.paragraphs" :key="i">{{ para }}</p>
         </div>
 
-        <div class="mt-8 flex flex-wrap gap-3">
-          <a href="#portfolio" class="btn-primary" @click="(e) => scrollTo('#portfolio', e)">
-            {{ t('hero.viewWork') }}
+        <div v-if="route.path === '/'" class="mt-8 flex flex-wrap gap-3">
+          <a href="/about" class="btn-primary">
+            {{ t('about.learnMore') }}
           </a>
-          <a href="#contact" class="btn-secondary" @click="(e) => scrollTo('#contact', e)">
-            {{ t('hero.getInTouch') }}
+          <a href="/services" class="btn-secondary">
+            {{ t('about.viewServices') }}
           </a>
         </div>
 
@@ -26,7 +26,8 @@
       </div>
 
       <!-- Services -->
-      <div class="lg:col-span-7">
+      <div id="services" class="lg:col-span-7 scroll-mt-24">
+        <h3 class="mb-4 text-lg font-semibold text-on-surface">{{ t('footer.services') }}</h3>
         <div class="grid gap-4 sm:grid-cols-2">
           <article
             v-for="(item, i) in c.about.services"
@@ -57,11 +58,5 @@ const { sectionRef, isVisible } = useScrollAnimate(0.1)
 
 const { content: c } = useSiteContent()
 const { t } = useI18n()
-
-const scrollTo = (href: string, e: Event) => {
-  e.preventDefault()
-  const target = document.querySelector(href)
-  if (!target) return
-  window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 72, behavior: 'smooth' })
-}
+const route = useRoute()
 </script>

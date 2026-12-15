@@ -37,7 +37,11 @@ const en = {
     linkedin: 'LinkedIn profile',
     portrait: 'Portrait of {name}'
   },
-  about: { eyebrow: 'About' },
+  about: {
+    eyebrow: 'About',
+    learnMore: 'Learn more about us',
+    viewServices: 'View our services'
+  },
   experience: {
     eyebrow: 'Experience',
     title: "Where I've worked",
@@ -195,7 +199,11 @@ const km: Messages = {
     linkedin: 'គណនី LinkedIn',
     portrait: 'រូបថតរបស់ {name}'
   },
-  about: { eyebrow: 'អំពីខ្ញុំ' },
+  about: {
+    eyebrow: 'អំពីខ្ញុំ',
+    learnMore: 'ស្វែងយល់បន្ថែមអំពីយើង',
+    viewServices: 'មើលសេវាកម្មរបស់យើង'
+  },
   experience: {
     eyebrow: 'បទពិសោធន៍',
     title: 'កន្លែងដែលខ្ញុំធ្លាប់ធ្វើការ',
