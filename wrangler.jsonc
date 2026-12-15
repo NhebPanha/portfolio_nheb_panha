@@ -1,13 +1,14 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "panha",
-  // Built by `nuxt build` with the `cloudflare_module` Nitro preset (see nuxt.config.ts).
-  "main": "./.output/server/index.mjs",
+  // `worker-entry.js` redirects www before forwarding requests to Nuxt's generated Worker.
+  "main": "./worker-entry.js",
   "compatibility_date": "2025-09-01",
   "compatibility_flags": ["nodejs_compat"],
   "assets": {
     "directory": "./.output/public",
-    "binding": "ASSETS"
+    "binding": "ASSETS",
+    "run_worker_first": true
   },
   "observability": {
     "enabled": true
@@ -19,6 +20,7 @@
   // Set NUXT_PUBLIC_SITE_URL=https://nhebpanha.cyou so canonical/hreflang URLs always use the real domain.
   "routes": [
     { "pattern": "nhebpanha.cyou", "custom_domain": true },
+    { "pattern": "www.nhebpanha.cyou/*", "zone_name": "nhebpanha.cyou" },
     { "pattern": "km.nhebpanha.cyou", "custom_domain": true },
     { "pattern": "skill.nhebpanha.cyou", "custom_domain": true },
     { "pattern": "doc.nhebpanha.cyou", "custom_domain": true }
