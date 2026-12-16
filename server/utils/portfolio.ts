@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js'
 import type { H3Event } from 'h3'
+import { FALLBACK_BLOG_POSTS, FALLBACK_PROJECTS } from '~/composables/useSupabase'
 import {
   DEFAULT_CONTENT,
   DEFAULT_EXPERIENCES,
@@ -16,8 +17,18 @@ import {
  * you edit in the dashboard is what the bot knows (cached for a minute).
  */
 
-export interface PortfolioProject { title: string; category: string; description: string; tags: string[]; demo_url?: string }
-export interface PortfolioPost { title: string; category: string; summary: string; slug: string }
+export interface PortfolioProject { id?: string; title: string; category: string; description: string; tags: string[]; demo_url?: string; image?: string }
+export interface PortfolioPost {
+  id?: string
+  title: string
+  category: string
+  summary: string
+  slug: string
+  author: string
+  published_at?: string
+  tags: string[]
+  cover_image?: string
+}
 export interface PortfolioResearch { title: string; category: string; summary: string; authors: string; venue: string; year: string; status: string; link?: string }
 
 export interface PortfolioResearch {
@@ -39,12 +50,26 @@ export interface PortfolioContext {
   research: PortfolioResearch[]
 }
 
-const FALLBACK_PROJECTS: PortfolioProject[] = [
-  { title: 'RED ANT Express', category: 'E-Commerce', description: 'Customer shopping app: browse products, cart, checkout and order tracking.', tags: ['Flutter', 'Dart'] },
-  { title: 'RED ANT Merchant', category: 'Merchant App', description: 'Seller app to manage products and incoming orders.', tags: ['Flutter', 'Dart'] },
-  { title: 'RED ANT Driver', category: 'Delivery App', description: 'Driver app for accepting delivery jobs and updating orders to drop-off.', tags: ['Flutter', 'Dart'] },
-  { title: 'E-Shop Native', category: 'E-Commerce', description: 'Native Android/iOS shopping app.', tags: ['Kotlin', 'Swift'] }
-]
+const fallbackProjects = (): PortfolioProject[] => FALLBACK_PROJECTS.map(p => ({
+  id: p.id,
+  title: p.title,
+  category: p.category,
+  description: p.description,
+  tags: p.tags.map(t => t.name),
+  image: p.logo,
+}))
+
+const fallbackPosts = (): PortfolioPost[] => FALLBACK_BLOG_POSTS.map(p => ({
+  id: p.id,
+  title: p.title,
+  category: p.category,
+  summary: p.summary,
+  slug: p.slug,
+  author: p.author,
+  published_at: p.published_at,
+  tags: p.tags,
+  cover_image: p.cover_image,
+}))
 
 const CACHE_MS = 60_000
 let cache: { at: number; data: PortfolioContext } | null = null
@@ -55,8 +80,8 @@ export const getPortfolioContext = async (event: H3Event): Promise<PortfolioCont
   const ctx: PortfolioContext = {
     content: clone(DEFAULT_CONTENT),
     experiences: clone(DEFAULT_EXPERIENCES),
-    projects: FALLBACK_PROJECTS,
-    posts: [],
+    projects: fallbackProjects(),
+    posts: fallbackPosts(),
     research: []
   }
 
@@ -70,8 +95,8 @@ export const getPortfolioContext = async (event: H3Event): Promise<PortfolioCont
       const [content, exp, projects, posts, research] = await Promise.all([
         supabase.from('site_content').select('key, value'),
         supabase.from('experiences').select('*').order('sort_order', { ascending: true }),
-        supabase.from('projects').select('title, category, description, tags, demo_url, featured'),
-        supabase.from('blog_posts').select('title, category, summary, slug').order('created_at', { ascending: false }).limit(10),
+        supabase.from('projects').select('id, title, category, description, tags, demo_url, logo, featured'),
+        supabase.from('blog_posts').select('id, title, category, summary, slug, author, published_at, tags, cover_image').order('published_at', { ascending: false }).limit(50),
         supabase.from('research').select('title, category, summary, authors, venue, year, status, link, featured').order('sort_order', { ascending: true })
       ])
 
@@ -89,14 +114,28 @@ export const getPortfolioContext = async (event: H3Event): Promise<PortfolioCont
         ctx.projects = projects.data
           .filter((p: any) => p.featured !== false)
           .map((p: any) => ({
+            id: String(p.id ?? ''),
             title: p.title,
             category: p.category,
             description: p.description,
             demo_url: p.demo_url || undefined,
+            image: p.logo || undefined,
             tags: (Array.isArray(p.tags) ? p.tags : []).map((t: any) => (typeof t === 'string' ? t : t?.name)).filter(Boolean)
           }))
       }
-      if (posts.data?.length) ctx.posts = posts.data as PortfolioPost[]
+      if (posts.data?.length) {
+        ctx.posts = posts.data.map((p: any) => ({
+          id: String(p.id ?? ''),
+          title: String(p.title ?? ''),
+          category: String(p.category ?? ''),
+          summary: String(p.summary ?? ''),
+          slug: String(p.slug ?? ''),
+          author: String(p.author || DEFAULT_CONTENT.profile.name),
+          published_at: typeof p.published_at === 'string' ? p.published_at : undefined,
+          tags: Array.isArray(p.tags) ? p.tags.filter((tag: unknown): tag is string => typeof tag === 'string') : [],
+          cover_image: typeof p.cover_image === 'string' ? p.cover_image : undefined,
+        }))
+      }
       if (research.data?.length) {
         ctx.research = research.data
           .filter((r: any) => r.featured !== false)

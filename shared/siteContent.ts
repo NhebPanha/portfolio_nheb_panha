@@ -3,6 +3,8 @@
  * Shared by the site (app/), the admin and the server (chatbot), via the #shared alias.
  */
 
+import { PERSONAL_IDENTITY } from './personalIdentity'
+
 export interface IconItem { name: string; icon: string }
 export interface Fact { label: string; value: string }
 export interface ServiceCard { icon: string; title: string; body: string }
@@ -72,14 +74,14 @@ export interface Experience {
 
 export const DEFAULT_CONTENT: SiteContent = {
   profile: {
-    name: 'Nheb Panha',
-    role: 'Flutter & Full-Stack Developer',
+    name: PERSONAL_IDENTITY.name,
+    role: PERSONAL_IDENTITY.jobTitle,
     availability: 'Available for freelance and full-time roles',
-    location: 'Phnom Penh, Cambodia',
+    location: `${PERSONAL_IDENTITY.location.city}, ${PERSONAL_IDENTITY.location.country}`,
     timezone: 'UTC+7',
     email: 'nhebpanha78@gmail.com',
     telegram: 'panhanheb',
-    github_url: 'https://github.com/panhanheb',
+    github_url: PERSONAL_IDENTITY.github,
     linkedin_url: 'https://kh.linkedin.com/in/nheb-panha-8a7283326',
     portrait_url: '/image/panha_portrait.jpg'
   },

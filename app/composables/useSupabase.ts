@@ -70,7 +70,7 @@ export interface TechItem {
 }
 
 // TODO: add store / demo / GitHub links (demo_url, github_url) when available.
-const FALLBACK_PROJECTS: ProjectItem[] = [
+export const FALLBACK_PROJECTS: ProjectItem[] = [
   {
     id: "p1",
     title: "RED ANT Express",
@@ -129,7 +129,7 @@ const FALLBACK_PROJECTS: ProjectItem[] = [
   }
 ]
 
-const FALLBACK_BLOG_POSTS: BlogPost[] = [
+export const FALLBACK_BLOG_POSTS: BlogPost[] = [
   {
     id: "b1",
     title: "Building Real-Time Mobile Apps with Flutter & Supabase",

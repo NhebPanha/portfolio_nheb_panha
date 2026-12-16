@@ -1,6 +1,7 @@
 import { DEFAULT_LOCALE, LOCALES, SEO, docsOrigin, isDocsHost, isSkillsHost, skillsOrigin } from '#shared/locale'
 import { SKILLS_SEO } from '#shared/skills'
 import { DOCS_SEO } from '#shared/docs'
+import { serializeJsonLd } from '#shared/structuredData'
 
 const esc = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -149,5 +150,17 @@ export default defineNitroPlugin(nitroApp => {
         .replace(/<meta (?:name|property)="(?:description|og:title|og:description|og:url|og:image|og:locale)"[^>]*>/g, '')
     )
     html.head.unshift(tags.join('\n'))
+
+    // Structured data is added in Nitro's document render hook so it is present in the
+    // first HTTP response even though the interactive app itself currently uses ssr: false.
+    if (!path.startsWith('/admin')) {
+      const graph = await personalStructuredDataForRequest(event).catch(() => null)
+      if (graph) {
+        // Keep a single source of JSON-LD on the document; this also prevents an accidental
+        // page-level duplicate if another head integration is added later.
+        html.head = html.head.filter(chunk => !/<script\b[^>]*application\/ld\+json/i.test(chunk))
+        html.head.push(`<script type="application/ld+json">${serializeJsonLd(graph)}</script>`)
+      }
+    }
   })
 })

@@ -97,6 +97,21 @@ role_flutter.md      # spec for rebuilding this site in Flutter
 
 Most content (projects, articles) lives in `app/composables/useSupabase.ts`; experience is in `app/components/WorkTimeline.vue`.
 
+## SEO and structured data
+
+The portfolio identity and stable Schema.org entity IDs live in `shared/personalIdentity.ts`. `server/plugins/localeHead.ts` adds JSON-LD in a Nitro render hook, so crawlers receive it in the first HTML response; it does not depend on client-side mounting. The shared graph builder and safe JSON serializer are in `shared/structuredData.ts`.
+
+The English and Khmer portfolio routes use the same Person and WebSite IDs. The home page describes the person, projects, technical skills and blog posts; `/about` uses `ProfilePage`; `/services` uses a service list. The skills site describes published skills and its CLI source package, and the docs site describes published guides. Breadcrumbs are included on secondary and detail pages. `sameAs` lists the public GitHub profile linked from the site.
+
+Canonical URLs and English/Khmer `hreflang` continue to come from `server/plugins/localeHead.ts`. The portfolio sitemap includes both language versions of `/`, `/about` and `/services`; the skills and docs hosts publish their own sitemaps. `robots.txt` allows Googlebot, Bingbot and OAI-SearchBot to crawl public pages and blocks `/admin` (and the skills dashboard).
+
+Validate the deployment after a release:
+
+1. Open `https://nhebpanha.cyou/` and `https://km.nhebpanha.cyou/` in the [Schema.org Validator](https://validator.schema.org/) and confirm Person and WebSite are detected on both, with ProfilePage on `/about`.
+2. Use `view-source:` or `curl -A Googlebot https://nhebpanha.cyou/` to confirm `application/ld+json` is present in the initial HTML. Repeat with `Bingbot` and `OAI-SearchBot` user agents.
+3. Check `https://nhebpanha.cyou/robots.txt`, `https://nhebpanha.cyou/sitemap.xml`, and the equivalent `km.` URLs. Confirm the sitemap has matching `en`, `km` and `x-default` alternates for each public portfolio route.
+4. Run `npm run typecheck`, `npm test` and `npm run build` before publishing. This repository currently has no lint script or ESLint configuration.
+
 ---
 
 ## ⚙️ Setup
