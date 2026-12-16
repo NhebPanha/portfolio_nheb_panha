@@ -40,6 +40,10 @@ const sampleInput: LlmsBuildInput = {
       topicSlug: 'cli',
       pageSlug: 'getting-started',
       description: 'Install and run the skills CLI.',
+
+
+
+      
     },
   ],
   experiences: [
