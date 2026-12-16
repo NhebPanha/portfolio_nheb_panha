@@ -14,7 +14,7 @@ const PREFIX: Partial<Record<Locale, string>> = { km: 'km.' }
 /** Per-language SEO text, and the og:locale / hreflang codes. */
 export const SEO: Record<Locale, { title: string; description: string; ogLocale: string; hreflang: string }> = {
   en: {
-    title: 'Nheb Panha — Flutter & Full-Stack Developer',
+    title: 'Nheb Panha Mobile Applications (Flutter & Dart)',
     description:
       'Explore Nheb Panha’s portfolio of Flutter apps and full-stack web projects built with Nuxt, Laravel and Supabase in Phnom Penh, Cambodia.',
     ogLocale: 'en_US',
