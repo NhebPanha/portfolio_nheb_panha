@@ -16,14 +16,14 @@ export const SEO: Record<Locale, { title: string; description: string; ogLocale:
   en: {
     title: 'Nheb Panha Mobile Applications (Flutter & Dart)',
     description:
-      'Explore Nheb Panha’s portfolio of Flutter apps and full-stack web projects built with Nuxt, Laravel and Supabase in Phnom Penh, Cambodia.',
+      'Learn about the portfolio of Nheb Panha, a Flutter and full-stack developer building cross-platform mobile apps and web platforms with Flutter, Nuxt, Laravel and Supabase in Phnom Penh, Cambodia.',
     ogLocale: 'en_US',
     hreflang: 'en'
   },
   km: {
-    title: 'Nheb Panha — អ្នកអភិវឌ្ឍន៍ Flutter និង Full-Stack',
+    title: 'Nheb Panha — អ្នកអភិវឌ្ឍន៍ Mobile Applications (Flutter & Dart)',
     description:
-      'មើលស្នាដៃរបស់ Nheb Panha អ្នកអភិវឌ្ឍន៍ Flutter និង Full-Stack នៅភ្នំពេញ ដែលបង្កើតកម្មវិធីទូរស័ព្ទ និងវេទិកាគេហទំព័រដោយ Flutter, Nuxt, Laravel និង Supabase។',
+      'ស្វែងយល់អំពីប្រវត្តិរូបរបស់ Nheb Panha ដែលជាអ្នកអភិវឌ្ឍន៍កម្មវិធី Flutter និងគម្រោងវេបសាយពេញលេញដែលបានបង្កើតជាមួយ Nuxt, Laravel និង Supabase នៅភ្នំពេញ ប្រទេសកម្ពុជា។',
     ogLocale: 'km_KH',
     hreflang: 'km'
   }
