@@ -193,4 +193,14 @@ If you like this project, give it a ⭐ on GitHub!
 
 <!-- 🔻 Footer -->
 
+## AI Content Discovery (`/llms.txt` & `/llms-full.txt`)
+
+The portfolio exposes `/llms.txt` and `/llms-full.txt` as Nitro server routes (`server/routes/llms.txt.ts` and `server/routes/llms-full.txt.ts`) returning `text/plain; charset=utf-8` Markdown. Content is generated dynamically from `shared/personalIdentity.ts`, `getPortfolioContext()`, `loadRegistry()`, and `loadDocs()`, supporting both English (`nhebpanha.cyou`) and Khmer (`km.nhebpanha.cyou`) domains while excluding private routes (`/admin`, `/dashboard`) and unlisted items.
+
+### Maintenance & Validation
+
+- **Unit tests:** `npx vitest run tests/llms.test.ts`
+- **Production build:** `npm run build`
+- **Local verification:** Start the dev server (`npm run dev`) or preview (`npm run preview`) and verify HTTP `200` and `text/plain; charset=utf-8` on `/llms.txt` and `/llms-full.txt`.
+
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:2575fc,100:6a11cb&height=120&section=footer" width="100%"/>
