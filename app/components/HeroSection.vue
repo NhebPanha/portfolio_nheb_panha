@@ -61,20 +61,18 @@
         <div class="float-soft relative mx-auto max-w-sm lg:ml-auto lg:mr-0">
           <div aria-hidden="true" class="glow-pulse pointer-events-none absolute -inset-8 -z-10 rounded-full bg-primary/20 blur-3xl"></div>
           <div aria-hidden="true" class="absolute -inset-3 rounded-[28px] border border-line"></div>
-          <!-- Fixed aspect box + placeholder color: no layout jump, and the photo fades in once decoded. -->
-          <div class="relative aspect-square overflow-hidden rounded-3xl border border-line bg-zinc-900 shadow-xl shadow-black/10">
-            <img
-              ref="photo"
-              :src="c.profile.portrait_url"
-              :alt="t('hero.portrait', { name: c.profile.name })"
-              width="840"
-              height="840"
-              fetchpriority="high"
-              class="hero-photo h-full w-full object-cover"
-              :class="{ 'is-loaded': photoLoaded }"
-              @load="photoLoaded = true"
-            />
-          </div>
+          <!--
+            Fixed aspect box + placeholder color: no layout jump. The photo eases in once decoded and
+            in view, softly blurred, and turns sharp under a spotlight that follows the cursor.
+          -->
+          <PortfolioProfileImageReveal
+            :src="c.profile.portrait_url"
+            :alt="t('hero.portrait', { name: c.profile.name })"
+            :width="840"
+            :height="840"
+            priority="high"
+            class="aspect-square rounded-3xl border border-line bg-zinc-900 shadow-xl shadow-black/10"
+          />
           <div class="absolute -bottom-5 left-5 right-5 flex items-center justify-between gap-3 rounded-xl border border-line bg-background px-4 py-3 shadow-lg">
             <div class="flex items-center gap-2 text-sm">
               <span class="material-symbols-outlined text-[18px] text-on-surface-variant">location_on</span>
@@ -89,20 +87,11 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
 import { useSiteContent } from '~/composables/useSiteContent'
 import { useI18n } from '~/composables/useI18n'
 
 const { content: c } = useSiteContent()
 const { t } = useI18n()
-
-const photo = ref<HTMLImageElement | null>(null)
-const photoLoaded = ref(false)
-
-onMounted(() => {
-  // A cached image can finish loading before Vue attaches @load.
-  if (photo.value?.complete && photo.value.naturalWidth > 0) photoLoaded.value = true
-})
 
 const scrollTo = (href: string, e: Event) => {
   e.preventDefault()
@@ -118,15 +107,6 @@ const scrollTo = (href: string, e: Event) => {
   contain: paint;
 }
 
-/* .hero-backdrop and .hero-in live in main.css (the skills site uses them too). */
-
-.hero-photo {
-  opacity: 0;
-  transform: scale(1.03);
-  transition: opacity 0.6s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.hero-photo.is-loaded {
-  opacity: 1;
-  transform: none;
-}
+/* .hero-backdrop and .hero-in live in main.css (the skills site uses them too).
+   The portrait's own entrance lives in portfolio/ProfileImageReveal.vue. */
 </style>

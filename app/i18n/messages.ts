@@ -35,7 +35,8 @@ const en = {
     getInTouch: 'Get in touch',
     github: 'GitHub profile',
     linkedin: 'LinkedIn profile',
-    portrait: 'Portrait of {name}'
+    portrait: 'Portrait of {name}',
+    revealPortrait: 'Show the photo clearly'
   },
   about: {
     eyebrow: 'About',
@@ -197,7 +198,8 @@ const km: Messages = {
     getInTouch: 'ទាក់ទងមកខ្ញុំ',
     github: 'គណនី GitHub',
     linkedin: 'គណនី LinkedIn',
-    portrait: 'រូបថតរបស់ {name}'
+    portrait: 'រូបថតរបស់ {name}',
+    revealPortrait: 'បង្ហាញរូបថតឲ្យច្បាស់'
   },
   about: {
     eyebrow: 'អំពីខ្ញុំ',
